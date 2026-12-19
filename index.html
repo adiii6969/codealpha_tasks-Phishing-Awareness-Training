@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing Awareness Training</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="progress" class="progress"></div>
+
+  <header class="topbar">
+    <div class="brand">🛡️ PhishGuard <span>Awareness Training</span></div>
+    <nav>
+      <a href="#basics">Basics</a>
+      <a href="#emails">Emails</a>
+      <a href="#websites">Websites</a>
+      <a href="#social">Social Engineering</a>
+      <a href="#cases">Real Cases</a>
+      <a href="#practices">Best Practices</a>
+      <a href="#quiz-section">Quizzes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Don't Take the Bait.</h1>
+      <p>Learn to spot phishing emails, fake websites and social engineering tricks, then test yourself with interactive quizzes.</p>
+      <a class="btn" href="#basics">Start Training →</a>
+    </section>
+
+    <section id="basics" class="wrap">
+      <h2>1. What is Phishing?</h2>
+      <p class="lead">Phishing is a cyber attack where criminals pretend to be a trusted person or organization to trick you into revealing sensitive information (passwords, OTPs, card details), sending money, or installing malware.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">📧</div><h3>Email Phishing</h3><p>Mass emails pretending to be banks, delivery firms or online services.</p></article>
+        <article class="card"><div class="icon">🎯</div><h3>Spear Phishing</h3><p>Targeted emails using personal details about you or your workplace.</p></article>
+        <article class="card"><div class="icon">🐋</div><h3>Whaling</h3><p>Spear phishing aimed at executives and senior leaders.</p></article>
+        <article class="card"><div class="icon">💬</div><h3>Smishing</h3><p>Phishing by SMS or messaging apps (fake delivery or KYC links).</p></article>
+        <article class="card"><div class="icon">📞</div><h3>Vishing</h3><p>Voice calls from fake "bank officers" or "tech support".</p></article>
+        <article class="card"><div class="icon">🔳</div><h3>Quishing</h3><p>Malicious QR codes on stickers, posters or emails.</p></article>
+        <article class="card"><div class="icon">🔁</div><h3>Clone Phishing</h3><p>A real email is copied and its links or attachments replaced with malicious ones.</p></article>
+        <article class="card"><div class="icon">💼</div><h3>Business Email Compromise</h3><p>Attackers impersonate a boss or vendor to request urgent payments.</p></article>
+      </div>
+    </section>
+
+    <section id="emails" class="wrap">
+      <h2>2. How to Recognize Phishing Emails</h2>
+      <p class="lead">Interactive exercise: <b>click on every suspicious part</b> of the email below. Found: <b><span id="flagCount">0</span>/<span id="flagTotal">6</span></b>
+        <button id="flagReset" class="btn small ghost">Reset</button></p>
+
+      <div class="email" id="emailBox">
+        <div class="email-head">
+          <p><b>From:</b> <span class="hot" data-flag="sender">SecureBank Support &lt;support@securebank-alerts.co&gt;</span></p>
+          <p><b>To:</b> you@example.com</p>
+          <p><b>Subject:</b> <span class="hot" data-flag="urgency">URGENT!!! Your account will be SUSPENDED in 24 hours</span></p>
+        </div>
+        <div class="email-body">
+          <p><span class="hot" data-flag="greeting">Dear Customer,</span></p>
+          <p>We have noticed unusual activity on your account. <span class="hot" data-flag="grammar">Kindly to verify your details immediatly or your account get permanently closed.</span></p>
+          <p><a href="#" class="hot fake-btn" data-flag="link">Verify My Account Now</a><br>
+             <small class="muted">(Real destination: http://securebank-alerts.co/login.php?id=88213)</small></p>
+          <p><span class="hot" data-flag="attachment">📎 Account_Statement.zip</span></p>
+          <p>Regards,<br>SecureBank Security Team</p>
+        </div>
+      </div>
+      <div id="flagInfo" class="info-box">👆 Click a highlighted area to learn why it is suspicious.</div>
+
+      <h3>Quick email checklist</h3>
+      <ul class="tick">
+        <li>Is the <b>sender address</b> (not just the display name) from the real domain?</li>
+        <li>Does it create <b>urgency, fear or excitement</b>?</li>
+        <li>Does it use a <b>generic greeting</b> or contain odd grammar?</li>
+        <li><b>Hover</b> over links. Does the destination match the text?</li>
+        <li>Are you asked for <b>passwords, OTP, PIN or card details</b>? Real companies never ask by email.</li>
+        <li>Is the attachment <b>unexpected</b> (.zip, .exe, .docm, .html)?</li>
+      </ul>
+    </section>
+
+    <section id="websites" class="wrap">
+      <h2>3. Spotting Fake Websites</h2>
+      <p class="lead">Read a URL like this: the <b>real owner</b> is the domain right before the first single "/".</p>
+
+      <div class="url-anatomy">
+        <span class="seg proto">https://</span><span class="seg sub">login.securebank.com.</span><span class="seg dom">evil-site.top</span><span class="seg path">/verify</span>
+      </div>
+      <p class="muted center">Looks like "securebank.com", but the real domain is <b>evil-site.top</b>. (For endings like .co.in or .co.uk, the domain is the last <i>three</i> parts.)</p>
+
+      <div class="grid two">
+        <div class="card">
+          <h3>🚩 Fake site warning signs</h3>
+          <ul class="tick bad">
+            <li>Lookalike spelling: <code>paypa1.com</code>, <code>amaz0n-pay.net</code></li>
+            <li>Extra words: <code>-secure</code>, <code>-verify</code>, <code>-support</code></li>
+            <li>IP address or <code>@</code> in the link</li>
+            <li>Odd endings (.top, .xyz, .click) for big brands</li>
+            <li>Link shorteners hiding the destination</li>
+            <li>Poor design, wrong logos, pop-ups asking for card or OTP</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>✅ How to stay safe</h3>
+          <ul class="tick">
+            <li>Type the address yourself or use a saved bookmark</li>
+            <li>Use your official banking app instead of links</li>
+            <li>Use a password manager. It won't autofill on a fake domain.</li>
+            <li>Remember: the 🔒 padlock only means the connection is encrypted, <b>not</b> that the site is honest</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🔎 Try the URL Risk Analyzer</h3>
+      <div class="analyzer">
+        <div class="row">
+          <input id="urlInput" type="text" placeholder="Paste a URL, e.g. http://paypa1-secure-login.xyz/verify" autocomplete="off">
+          <button id="urlBtn" class="btn">Analyze</button>
+        </div>
+        <div class="chips" id="urlExamples">
+          <span>Try:</span>
+          <button class="chip" data-url="http://paypa1-secure-login.xyz/verify">Lookalike</button>
+          <button class="chip" data-url="https://accounts.google.com.security-check.top/signin">Subdomain trick</button>
+          <button class="chip" data-url="http://192.168.10.5/bank/login">IP address</button>
+          <button class="chip" data-url="https://www.wikipedia.org">Legit site</button>
+        </div>
+        <div id="urlResult" class="result hidden"></div>
+        <p class="muted small">This is a simple educational heuristic. It cannot prove a site is safe or malicious.</p>
+      </div>
+    </section>
+
+    <section id="social" class="wrap">
+      <h2>4. Social Engineering Tactics</h2>
+      <p class="lead">Attackers hack <b>people</b>, not just computers. They exploit emotions and habits to make you act before you think.</p>
+      <div id="tactics" class="grid"></div>
+    </section>
+
+    <section id="cases" class="wrap">
+      <h2>5. Real-World Examples</h2>
+      <p class="lead">Phishing has hit tech giants, governments and everyday people.</p>
+      <div id="examples" class="stack"></div>
+      <p class="muted small">Summaries are based on public reports. Verify details from original sources before citing them.</p>
+    </section>
+
+    <section id="practices" class="wrap">
+      <h2>6. Best Practices to Stay Safe</h2>
+      <p class="lead">Tick each habit you follow. Aim for 100%.</p>
+      <div class="meter"><div id="checkFill" class="fill"></div></div>
+      <p id="checkText" class="center muted">0 of 0 habits adopted</p>
+      <div id="checklist" class="checklist"></div>
+
+      <div class="card warn-card">
+        <h3>😟 Already clicked or shared something?</h3>
+        <ol>
+          <li><b>Don't panic</b> and disconnect from the network if you opened a suspicious file.</li>
+          <li><b>Change the password</b> of the affected account (and anywhere you reused it) from the official site or app.</li>
+          <li><b>Enable multi-factor authentication</b>.</li>
+          <li>If money or card or UPI details were involved, <b>call your bank immediately</b> to block it.</li>
+          <li><b>Report it.</b> At work, tell your IT/security team. In India, call <b>1930</b> or visit <b>cybercrime.gov.in</b>.</li>
+          <li>Run an antivirus scan and watch your accounts for unusual activity.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="quiz-section" class="wrap">
+      <h2>7. Test Your Knowledge</h2>
+      <h3>📝 Quiz 1: Phishing Awareness (10 questions)</h3>
+      <div id="quiz" class="quiz"></div>
+
+      <h3>🎣 Quiz 2: Phish or Legit?</h3>
+      <div id="plQuiz" class="quiz"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Phishing Awareness Training.</b></p>
+    <p class="small">Educational use only. All company names in the exercises are fictional.</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
